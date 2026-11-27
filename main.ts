@@ -34,7 +34,8 @@ copyTree(join(rootDir, 'screenshots'), join(outputDir, 'screenshots'));
 // The dossier must be exactly what the library writes from the files above,
 // inside the scorer's caps: at most 4 screenshots of 256 KiB, at most 993
 // files and 48 MiB under game/, no path over 1000 bytes, dossier text capped
-// at 160 KiB.
+// at 160 KiB. The grader runs this program twice and both runs must write
+// the same bytes, so nothing here depends on time, randomness or the machine.
 writeFileSync(
   join(outputDir, 'dossier.json'),
   buildDossier(outputDir, {
